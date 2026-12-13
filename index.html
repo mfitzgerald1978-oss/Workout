@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mark's Workout Log</title><meta name="theme-color" content="#1F5C55"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Workout Log"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="claude:search" content="A personal workout log for Nautilus machines, free weights, balance, mobility and yoga/breathing routines. Log sets, reps and machine settings, review history, see personal bests and reuse saved workouts. Clean green-and-orange mobile layout; works like a fitness diary or gym tracker."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="app-style">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mark's Workout Log</title><meta name="theme-color" content="#1F5C55"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Workout Log"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180_1.png"><meta name="claude:search" content="A personal workout log for Nautilus machines, free weights, balance, mobility and yoga/breathing routines. Log sets, reps and machine settings, review history, see personal bests and reuse saved workouts. Clean green-and-orange mobile layout; works like a fitness diary or gym tracker."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="app-style">
   :root {
     --bg: #F3F6F4;
     --surface: #FFFFFF;
@@ -500,6 +500,9 @@
       <div class="section-title">Backup</div>
       <p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px;">Download a copy of every workout on file. Keep it somewhere safe.</p>
       <button class="btn btn-outline btn-block btn-sm" id="btn-export" type="button">Export backup (.json)</button>
+      <button class="btn btn-outline btn-block btn-sm" id="btn-import" type="button" style="margin-top:8px;">Import backup (.json)</button>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none;">
+      <p style="font-size:0.8rem;color:var(--text-faint);margin:6px 0 0;">Import adds workouts and walks from a backup file. Nothing already here is changed or removed.</p>
 
       <div class="section-title">Storage</div>
       <p style="font-size:0.86rem;color:var(--text-soft);" id="settings-storage-note"></p>
@@ -1900,6 +1903,95 @@ function wireWalkEvents() {
   document.getElementById('btn-save-goal').addEventListener('click', saveGoal);
 }
 
+
+/* ================= Import backup ================= */
+// Merges a backup made by any version of this app into what's on this phone.
+// Adds only what's missing (matched by id); never edits or removes anything here.
+// People are matched by name, so a backup from the shared Mark & Audrey log
+// brings in only this person's workouts.
+function mergeBackup(base, imp) {
+  var out = JSON.parse(JSON.stringify(base));
+  var counts = { logs: 0, exercises: 0, templates: 0, walkDays: 0 };
+  var idMap = {};
+  (imp.people || []).forEach(function (ip) {
+    var match = out.people.filter(function (lp) {
+      return String(lp.name || '').trim().toLowerCase() === String(ip.name || '').trim().toLowerCase();
+    })[0];
+    if (match) idMap[ip.id] = match.id;
+  });
+  if (!Object.keys(idMap).length && (imp.people || []).length === 1 && out.people.length === 1) {
+    idMap[imp.people[0].id] = out.people[0].id;
+  }
+  var haveEx = {}; out.exercises.forEach(function (e) { haveEx[e.id] = true; });
+  (imp.exercises || []).forEach(function (e) {
+    if (e && e.id && !haveEx[e.id]) { out.exercises.push(e); haveEx[e.id] = true; counts.exercises++; }
+  });
+  var haveT = {}; out.templates.forEach(function (t) { haveT[t.id] = true; });
+  (imp.templates || []).forEach(function (t) {
+    if (t && t.id && !haveT[t.id]) { out.templates.push(t); haveT[t.id] = true; counts.templates++; }
+  });
+  var haveLog = {}; out.logs.forEach(function (l) { haveLog[l.id] = true; });
+  (imp.logs || []).forEach(function (l) {
+    var pid = l && idMap[l.personId];
+    if (!pid || haveLog[l.id]) return;
+    var copy = JSON.parse(JSON.stringify(l)); copy.personId = pid;
+    out.logs.push(copy); haveLog[l.id] = true; counts.logs++;
+  });
+  out.logs.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  Object.keys(imp.setupMemory || {}).forEach(function (k) {
+    var parts = k.split('|'); var pid = idMap[parts[0]];
+    if (!pid) return;
+    var nk = pid + '|' + parts.slice(1).join('|');
+    if (!(nk in out.setupMemory)) out.setupMemory[nk] = imp.setupMemory[k];
+  });
+  Object.keys(imp.walks || {}).forEach(function (ipid) {
+    var pid = idMap[ipid]; if (!pid) return;
+    if (!out.walks[pid]) out.walks[pid] = {};
+    Object.keys(imp.walks[ipid] || {}).forEach(function (day) {
+      if (!out.walks[pid][day]) { out.walks[pid][day] = imp.walks[ipid][day]; counts.walkDays++; }
+    });
+  });
+  Object.keys(imp.stepGoals || {}).forEach(function (ipid) {
+    var pid = idMap[ipid];
+    if (pid && !out.stepGoals[pid]) {
+      out.stepGoals[pid] = imp.stepGoals[ipid];
+      if (imp.stepGoalSet && imp.stepGoalSet[ipid]) out.stepGoalSet[pid] = imp.stepGoalSet[ipid];
+    }
+  });
+  return { state: out, counts: counts, matched: Object.keys(idMap).length };
+}
+
+function importBackupFile(file) {
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var imp;
+    try { imp = JSON.parse(reader.result); } catch (e) { imp = null; }
+    if (!imp || !imp.schemaVersion || !Array.isArray(imp.logs)) {
+      showToast('That file isn’t a workout log backup.');
+      return;
+    }
+    ensureStateShape(imp);
+    var res = mergeBackup(STATE, imp);
+    var c = res.counts;
+    if (!res.matched) { showToast('No matching name in that backup, so nothing was imported.'); return; }
+    if (!c.logs && !c.exercises && !c.templates && !c.walkDays) { showToast('Everything in that backup is already here.'); return; }
+    var bits = [c.logs + ' workout' + (c.logs === 1 ? '' : 's')];
+    if (c.exercises) bits.push(c.exercises + ' exercise' + (c.exercises === 1 ? '' : 's'));
+    if (c.templates) bits.push(c.templates + ' saved workout' + (c.templates === 1 ? '' : 's'));
+    if (c.walkDays) bits.push(c.walkDays + ' walk day' + (c.walkDays === 1 ? '' : 's'));
+    document.getElementById('dlg-settings').close();
+    showConfirm('Add ' + bits.join(', ') + ' from this backup? Nothing already here will be changed.', function () {
+      var p = persistState(res.state);
+      renderAllPanels();
+      showToast('Imported ' + c.logs + ' workout' + (c.logs === 1 ? '' : 's') + '.');
+      p.then(function () { if (!ART) renderAllPanels(); });
+    });
+  };
+  reader.onerror = function () { showToast('Couldn’t read that file.'); };
+  reader.readAsText(file);
+}
+
 /* ================= wire up ================= */
 function wireEvents() {
   document.querySelectorAll('nav.tabs button').forEach(function (b) {
@@ -1912,6 +2004,8 @@ function wireEvents() {
   document.getElementById('btn-save-names').addEventListener('click', saveNames);
   document.getElementById('btn-export').addEventListener('click', exportBackup);
   wireWalkEvents();
+  document.getElementById('btn-import').addEventListener('click', function () { document.getElementById('import-file').click(); });
+  document.getElementById('import-file').addEventListener('change', function (e) { importBackupFile(e.target.files[0]); e.target.value = ''; });
   document.getElementById('draft-note').addEventListener('input', function (e) { currentDraft().note = e.target.value; saveDrafts(); });
   document.getElementById('btn-clear-draft').addEventListener('click', clearActiveDraft);
   document.getElementById('btn-load-template').addEventListener('click', openLoadTemplatePicker);
