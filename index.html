@@ -242,6 +242,10 @@
   .setrow .setnum { width: 20px; text-align: center; font-size: 0.78rem; color: var(--text-faint); flex-shrink: 0; }
   .setrow input { flex: 1; min-width: 0; }
   .setrow .rmset { background: none; border: none; color: var(--text-faint); cursor: pointer; padding: 8px; flex-shrink: 0; }
+  .sethead { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 0.78rem; font-weight: 700; color: var(--text-soft); }
+  .sethead .setnum { width: 20px; flex-shrink: 0; }
+  .sethead span.col { flex: 1; min-width: 0; }
+  .sethead .rmspace { width: 32px; flex-shrink: 0; }
   .safety-note { font-size: 0.78rem; color: var(--text-soft); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-top: 4px; margin-bottom: 10px; }
 
   .sess-card .shead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
@@ -337,7 +341,7 @@
       </div>
       <div class="people-switch" id="people-switch"></div>
       <div class="save-status" id="save-status"><span class="save-dot" id="save-dot"></span><span id="save-text">Checking storage…</span></div>
-      <div style="font-size:0.72rem;opacity:0.7;margin-top:4px;" id="app-version">Version: Dec 14 (Walks)</div>
+      <div style="font-size:0.72rem;opacity:0.7;margin-top:4px;" id="app-version">Version: Dec 16d (Google Calendar)</div>
     </div>
   </header>
 
@@ -475,6 +479,7 @@
           <option value="weight_reps">Weight &amp; reps</option>
           <option value="reps_only">Reps only</option>
           <option value="duration_min">Minutes</option>
+          <option value="min_meters">Minutes &amp; meters</option>
           <option value="duration_sec">Seconds</option>
         </select>
       </div>
@@ -488,6 +493,18 @@
       <button class="btn btn-ghost" data-close="" type="button">Cancel</button>
       <button class="btn btn-primary" id="btn-save-exercise" type="button">Save</button>
     </div>
+  </dialog>
+
+  <dialog id="dlg-calendar">
+    <div class="dlg-head"><h2>Workout Saved</h2><button class="dlg-close" data-close="" type="button">✕</button></div>
+    <div class="dlg-body">
+      <p style="margin:0 0 14px;font-size:0.95rem;">Add it to your Google Calendar? Google Calendar opens with everything filled in. Just tap <b>Save</b> there.</p>
+      <a class="btn btn-primary btn-block" id="cal-link" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Add to Google Calendar</a>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:0.86rem;color:var(--text-soft);">
+        <input type="checkbox" id="cal-ask" style="width:20px;height:20px;"> Ask after every workout
+      </label>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-ghost" data-close="" type="button">Not now</button></div>
   </dialog>
 
   <dialog id="dlg-settings">
@@ -558,7 +575,7 @@
   </dialog>
 
   <div id="toast-slot"></div>
-</div><script id="app-state" type="application/json">{"schemaVersion":1,"people":[{"id":"p1","name":"Mark"}],"exercises":[{"id":"chest-press","name":"Chest Press","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Keep wrists straight; stop just short of locking the elbows.","custom":false},{"id":"seated-row","name":"Seated Row","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Squeeze the shoulder blades together — avoid shrugging up.","custom":false},{"id":"lat-pulldown","name":"Lat Pulldown","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Pull to chest height; don’t lean back to compensate.","custom":false},{"id":"shoulder-press","name":"Shoulder Press","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Stop below full lockout if the shoulders feel pinchy.","custom":false},{"id":"bicep-curl","name":"Bicep Curl","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Control the lowering phase — don’t let it drop.","custom":false},{"id":"triceps-extension","name":"Triceps Extension","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Keep elbows tucked in and steady.","custom":false},{"id":"leg-press","name":"Leg Press","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Don’t lock the knees at the top; keep feet flat.","custom":false},{"id":"leg-extension","name":"Leg Extension","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Reduce the range of motion if the knees are sensitive.","custom":false},{"id":"leg-curl","name":"Leg Curl","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Smooth and controlled — no jerking the weight.","custom":false},{"id":"hip-abduction","name":"Hip Abduction / Adduction","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Great for hip stability and everyday balance.","custom":false},{"id":"calf-raise","name":"Calf Raise","category":"Lower Body","trackType":"weight_reps","hasSetup":false,"notes":"Hold a rail for balance if needed.","custom":false},{"id":"ab-crunch","name":"Ab Crunch (machine)","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"Exhale on the crunch; let the abs do the work, not the neck.","custom":false},{"id":"back-extension","name":"Lower Back Extension","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"Move slowly — don’t hyperextend at the top.","custom":false},{"id":"sit-to-stand","name":"Sit-to-Stand (chair squat)","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Use your arms for support as needed — a great everyday-strength move.","custom":false},{"id":"standing-balance","name":"Standing Balance","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hold near a rail or wall; work toward letting go briefly.","custom":false},{"id":"band-pull-apart","name":"Resistance Band Pull-Apart","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Gentle on the joints, great for posture and shoulders.","custom":false},{"id":"gentle-stretch","name":"Stretch & Cool-Down","category":"Mobility & Balance","trackType":"duration_min","hasSetup":false,"notes":"Hold each stretch 20–30 seconds. Never bounce.","custom":false},{"id":"recumbent-bike","name":"Recumbent Bike","category":"Cardio","trackType":"duration_min","hasSetup":true,"notes":"Easy warm-up pace, 5–10 minutes.","custom":false},{"id":"treadmill-walk","name":"Treadmill / Track Walk","category":"Cardio","trackType":"duration_min","hasSetup":false,"notes":"Warm-up or cool-down pace.","custom":false},{"id":"ex_mt5pouod3fk92","name":"Wall Push Up","category":"Upper Body","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt5qcrac8v3dv","name":"Squats","category":"Lower Body","trackType":"weight_reps","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9ybibyp8a7b","name":"Push Ups","category":"Upper Body","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9ycelbexohg","name":"Planks","category":"Core & Back","trackType":"duration_min","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9yd0berbsnl","name":"Bird Dog","category":"Core & Back","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mtiilhyfj0jw9","name":"Dumbell Curls","category":"Upper Body","trackType":"weight_reps","hasSetup":false,"notes":"","custom":true},{"id":"ex_mtlc3a2v91zrv","name":"Pullover","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"","custom":true},{"id":"single-leg-stance","name":"Single-Leg Stance","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hold near a wall or chair; 20–30 sec per side. Progress to eyes closed once stable.","custom":true},{"id":"clock-reaches","name":"Clock Reaches","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Standing on one leg, tap the other foot to 12/3/6/9 o'clock. Count reaches per side.","custom":true},{"id":"tandem-stance-reach","name":"Tandem Stance Reach","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Feet heel-to-toe; hold while reaching forward or to the side.","custom":true},{"id":"heel-to-toe-walk","name":"Heel-to-Toe Walk","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Walk a straight line heel-to-toe, 10–15 steps.","custom":true},{"id":"rock-the-boat","name":"Rock the Boat","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Shift weight side to side, lifting the unweighted foot slightly.","custom":true},{"id":"step-ups","name":"Step-Ups","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Step up onto a low stair and back down; use a rail if needed.","custom":true},{"id":"cat-cow","name":"Cat-Cow","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"On hands and knees, or standing with hands on thighs; slow and controlled.","custom":true},{"id":"hip-circles","name":"Hip Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Standing, hands on a counter if needed; circle both directions.","custom":true},{"id":"shoulder-circles","name":"Shoulder Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Circle shoulders forward, then backward.","custom":true},{"id":"worlds-greatest-stretch","name":"World's Greatest Stretch","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Lunge plus rotation; go slow, skip if it aggravates anything.","custom":true},{"id":"thoracic-rotations","name":"Thoracic Rotations","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Seated, arms crossed, rotate trunk side to side.","custom":true},{"id":"ankle-circles","name":"Ankle Circles & Alphabet","category":"Mobility & Balance","trackType":"duration_min","hasSetup":false,"notes":"Seated or standing; circle each direction, or trace the alphabet with your toes.","custom":true},{"id":"figure-4-stretch","name":"Standing Figure-4 Stretch","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hip/glute stretch; hold near a wall or chair for balance.","custom":true},{"id":"wall-slides","name":"Wall Slides","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Back against a wall, slide arms up and down.","custom":true},{"id":"neck-half-circles","name":"Neck Half-Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Ear to shoulder, chin to chest; avoid full backward tilt.","custom":true},{"id":"yoga-belly-breathing","name":"Belly Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Seated or lying down, one hand on the belly. Breathe in through the nose so the belly rises; breathe out slowly.","custom":true},{"id":"yoga-pursed-lip","name":"Pursed-Lip Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"In through the nose for 2 counts, out through pursed lips for 4. Relax the shoulders.","custom":true},{"id":"yoga-box-breathing","name":"Box Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"In 4, hold 4, out 4, hold 4. Shorten or skip the holds if you feel lightheaded.","custom":true},{"id":"yoga-alt-nostril","name":"Alternate Nostril Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Seated tall; close one nostril, breathe in, switch, breathe out. Keep it gentle and unhurried.","custom":true},{"id":"yoga-arm-raises","name":"Mountain Pose Arm Raises","category":"Yoga & Breathing","trackType":"reps_only","hasSetup":false,"notes":"Standing or seated; inhale as the arms float up, exhale as they lower.","custom":true},{"id":"yoga-side-bend","name":"Seated Side Bend","category":"Yoga & Breathing","trackType":"reps_only","hasSetup":false,"notes":"Inhale to reach one arm overhead, exhale to lean away and breathe into the side ribs. Count per side.","custom":true},{"id":"yoga-chest-opener","name":"Chest Opener","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Clasp hands behind you (or hold a strap) and gently lift the chest. Breathe slowly; no arching the neck.","custom":true},{"id":"yoga-sphinx","name":"Sphinx Pose","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Lying on the belly, propped on forearms. Breathe into the chest; ease off if the low back complains.","custom":true},{"id":"yoga-childs-pose","name":"Child's Pose","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Knees wide, rest on a pillow if needed. Breathe into the back of the ribs.","custom":true},{"id":"yoga-legs-up-wall","name":"Legs Up the Wall","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Lie with legs resting up a wall or on a chair seat; slow belly breaths to finish.","custom":true},{"id":"stair-stepper","name":"Stair Stepper","category":"Cardio","trackType":"duration_min","hasSetup":true,"notes":"Steady pace you can still talk at. Hold the rails lightly for balance, not to carry your weight. Use the setting box for the level.","custom":false},{"id":"rowing-machine","name":"Rowing Machine","category":"Cardio","trackType":"duration_min","hasSetup":true,"notes":"Push with the legs first, lean back slightly, then pull to the lower ribs. Smooth, steady strokes at a talking pace. Use the setting box for the resistance level.","custom":false}],"logs":[],"setupMemory":{},"templates":[{"id":"tpl_mt76wel0bzeq1","name":"Upper Body Back, Chest, Arms","exerciseIds":["chest-press","lat-pulldown","triceps-extension","bicep-curl","treadmill-walk"],"createdAt":1787573150676},{"id":"tpl_mt9yr590e5y0q","name":"Military Calistinics","exerciseIds":["ex_mt9ybibyp8a7b","ex_mt5qcrac8v3dv","ex_mt9ycelbexohg","ex_mt9yd0berbsnl"],"createdAt":1787740866901},{"id":"tpl_mtbelcdaem0hs","name":"Lower Body Legs, Hips, squat","exerciseIds":["leg-press","leg-extension","leg-curl","hip-abduction","ex_mt5qcrac8v3dv"],"createdAt":1787827936222},{"id":"tpl_mtiioofdmxoog","name":"Upper body 2","exerciseIds":["chest-press","lat-pulldown","triceps-extension","treadmill-walk","ex_mtiilhyfj0jw9"],"createdAt":1788258073513},{"id":"tpl_mtlczqatewgmg","name":"Back, Shoulders, planks","exerciseIds":["shoulder-press","back-extension","ex_mt9yd0berbsnl","ex_mtlc3a2v91zrv","ex_mt9ycelbexohg"],"createdAt":1788429909989},{"id":"tpl_bm_a","name":"Balance & Mobility A","exerciseIds":["single-leg-stance","clock-reaches","tandem-stance-reach","cat-cow","hip-circles","shoulder-circles"],"createdAt":1795469312620},{"id":"tpl_bm_b","name":"Balance & Mobility B","exerciseIds":["heel-to-toe-walk","rock-the-boat","sit-to-stand","worlds-greatest-stretch","thoracic-rotations","ankle-circles"],"createdAt":1795469312621},{"id":"tpl_bm_c","name":"Balance & Mobility C","exerciseIds":["single-leg-stance","clock-reaches","step-ups","figure-4-stretch","wall-slides","neck-half-circles"],"createdAt":1795469312622},{"id":"tpl_yoga_breath","name":"Yoga for Breathing","exerciseIds":["yoga-belly-breathing","yoga-arm-raises","yoga-side-bend","yoga-chest-opener","yoga-sphinx","yoga-childs-pose","yoga-pursed-lip"],"createdAt":1796832000000}]}</script><script>
+</div><script id="app-state" type="application/json">{"schemaVersion":1,"people":[{"id":"p1","name":"Mark"}],"exercises":[{"id":"chest-press","name":"Chest Press","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Keep wrists straight; stop just short of locking the elbows.","custom":false},{"id":"seated-row","name":"Seated Row","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Squeeze the shoulder blades together — avoid shrugging up.","custom":false},{"id":"lat-pulldown","name":"Lat Pulldown","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Pull to chest height; don’t lean back to compensate.","custom":false},{"id":"shoulder-press","name":"Shoulder Press","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Stop below full lockout if the shoulders feel pinchy.","custom":false},{"id":"bicep-curl","name":"Bicep Curl","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Control the lowering phase — don’t let it drop.","custom":false},{"id":"triceps-extension","name":"Triceps Extension","category":"Upper Body","trackType":"weight_reps","hasSetup":true,"notes":"Keep elbows tucked in and steady.","custom":false},{"id":"leg-press","name":"Leg Press","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Don’t lock the knees at the top; keep feet flat.","custom":false},{"id":"leg-extension","name":"Leg Extension","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Reduce the range of motion if the knees are sensitive.","custom":false},{"id":"leg-curl","name":"Leg Curl","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Smooth and controlled — no jerking the weight.","custom":false},{"id":"hip-abduction","name":"Hip Abduction / Adduction","category":"Lower Body","trackType":"weight_reps","hasSetup":true,"notes":"Great for hip stability and everyday balance.","custom":false},{"id":"calf-raise","name":"Calf Raise","category":"Lower Body","trackType":"weight_reps","hasSetup":false,"notes":"Hold a rail for balance if needed.","custom":false},{"id":"ab-crunch","name":"Ab Crunch (machine)","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"Exhale on the crunch; let the abs do the work, not the neck.","custom":false},{"id":"back-extension","name":"Lower Back Extension","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"Move slowly — don’t hyperextend at the top.","custom":false},{"id":"sit-to-stand","name":"Sit-to-Stand (chair squat)","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Use your arms for support as needed — a great everyday-strength move.","custom":false},{"id":"standing-balance","name":"Standing Balance","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hold near a rail or wall; work toward letting go briefly.","custom":false},{"id":"band-pull-apart","name":"Resistance Band Pull-Apart","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Gentle on the joints, great for posture and shoulders.","custom":false},{"id":"gentle-stretch","name":"Stretch & Cool-Down","category":"Mobility & Balance","trackType":"duration_min","hasSetup":false,"notes":"Hold each stretch 20–30 seconds. Never bounce.","custom":false},{"id":"recumbent-bike","name":"Recumbent Bike","category":"Cardio","trackType":"duration_min","hasSetup":true,"notes":"Easy warm-up pace, 5–10 minutes.","custom":false},{"id":"treadmill-walk","name":"Treadmill / Track Walk","category":"Cardio","trackType":"duration_min","hasSetup":false,"notes":"Warm-up or cool-down pace.","custom":false},{"id":"ex_mt5pouod3fk92","name":"Wall Push Up","category":"Upper Body","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt5qcrac8v3dv","name":"Squats","category":"Lower Body","trackType":"weight_reps","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9ybibyp8a7b","name":"Push Ups","category":"Upper Body","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9ycelbexohg","name":"Planks","category":"Core & Back","trackType":"duration_min","hasSetup":false,"notes":"","custom":true},{"id":"ex_mt9yd0berbsnl","name":"Bird Dog","category":"Core & Back","trackType":"reps_only","hasSetup":false,"notes":"","custom":true},{"id":"ex_mtiilhyfj0jw9","name":"Dumbell Curls","category":"Upper Body","trackType":"weight_reps","hasSetup":false,"notes":"","custom":true},{"id":"ex_mtlc3a2v91zrv","name":"Pullover","category":"Core & Back","trackType":"weight_reps","hasSetup":true,"notes":"","custom":true},{"id":"single-leg-stance","name":"Single-Leg Stance","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hold near a wall or chair; 20–30 sec per side. Progress to eyes closed once stable.","custom":true},{"id":"clock-reaches","name":"Clock Reaches","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Standing on one leg, tap the other foot to 12/3/6/9 o'clock. Count reaches per side.","custom":true},{"id":"tandem-stance-reach","name":"Tandem Stance Reach","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Feet heel-to-toe; hold while reaching forward or to the side.","custom":true},{"id":"heel-to-toe-walk","name":"Heel-to-Toe Walk","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Walk a straight line heel-to-toe, 10–15 steps.","custom":true},{"id":"rock-the-boat","name":"Rock the Boat","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Shift weight side to side, lifting the unweighted foot slightly.","custom":true},{"id":"step-ups","name":"Step-Ups","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Step up onto a low stair and back down; use a rail if needed.","custom":true},{"id":"cat-cow","name":"Cat-Cow","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"On hands and knees, or standing with hands on thighs; slow and controlled.","custom":true},{"id":"hip-circles","name":"Hip Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Standing, hands on a counter if needed; circle both directions.","custom":true},{"id":"shoulder-circles","name":"Shoulder Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Circle shoulders forward, then backward.","custom":true},{"id":"worlds-greatest-stretch","name":"World's Greatest Stretch","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Lunge plus rotation; go slow, skip if it aggravates anything.","custom":true},{"id":"thoracic-rotations","name":"Thoracic Rotations","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Seated, arms crossed, rotate trunk side to side.","custom":true},{"id":"ankle-circles","name":"Ankle Circles & Alphabet","category":"Mobility & Balance","trackType":"duration_min","hasSetup":false,"notes":"Seated or standing; circle each direction, or trace the alphabet with your toes.","custom":true},{"id":"figure-4-stretch","name":"Standing Figure-4 Stretch","category":"Mobility & Balance","trackType":"duration_sec","hasSetup":false,"notes":"Hip/glute stretch; hold near a wall or chair for balance.","custom":true},{"id":"wall-slides","name":"Wall Slides","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Back against a wall, slide arms up and down.","custom":true},{"id":"neck-half-circles","name":"Neck Half-Circles","category":"Mobility & Balance","trackType":"reps_only","hasSetup":false,"notes":"Ear to shoulder, chin to chest; avoid full backward tilt.","custom":true},{"id":"yoga-belly-breathing","name":"Belly Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Seated or lying down, one hand on the belly. Breathe in through the nose so the belly rises; breathe out slowly.","custom":true},{"id":"yoga-pursed-lip","name":"Pursed-Lip Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"In through the nose for 2 counts, out through pursed lips for 4. Relax the shoulders.","custom":true},{"id":"yoga-box-breathing","name":"Box Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"In 4, hold 4, out 4, hold 4. Shorten or skip the holds if you feel lightheaded.","custom":true},{"id":"yoga-alt-nostril","name":"Alternate Nostril Breathing","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Seated tall; close one nostril, breathe in, switch, breathe out. Keep it gentle and unhurried.","custom":true},{"id":"yoga-arm-raises","name":"Mountain Pose Arm Raises","category":"Yoga & Breathing","trackType":"reps_only","hasSetup":false,"notes":"Standing or seated; inhale as the arms float up, exhale as they lower.","custom":true},{"id":"yoga-side-bend","name":"Seated Side Bend","category":"Yoga & Breathing","trackType":"reps_only","hasSetup":false,"notes":"Inhale to reach one arm overhead, exhale to lean away and breathe into the side ribs. Count per side.","custom":true},{"id":"yoga-chest-opener","name":"Chest Opener","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Clasp hands behind you (or hold a strap) and gently lift the chest. Breathe slowly; no arching the neck.","custom":true},{"id":"yoga-sphinx","name":"Sphinx Pose","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Lying on the belly, propped on forearms. Breathe into the chest; ease off if the low back complains.","custom":true},{"id":"yoga-childs-pose","name":"Child's Pose","category":"Yoga & Breathing","trackType":"duration_sec","hasSetup":false,"notes":"Knees wide, rest on a pillow if needed. Breathe into the back of the ribs.","custom":true},{"id":"yoga-legs-up-wall","name":"Legs Up the Wall","category":"Yoga & Breathing","trackType":"duration_min","hasSetup":false,"notes":"Lie with legs resting up a wall or on a chair seat; slow belly breaths to finish.","custom":true},{"id":"stair-stepper","name":"Stair Stepper","category":"Cardio","trackType":"duration_min","hasSetup":true,"notes":"Steady pace you can still talk at. Hold the rails lightly for balance, not to carry your weight. Use the setting box for the level.","custom":false},{"id":"rowing-machine","name":"Rowing Machine","category":"Cardio","trackType":"min_meters","hasSetup":true,"notes":"Push with the legs first, lean back slightly, then pull to the lower ribs. Smooth, steady strokes at a talking pace. Use the setting box for the resistance level.","custom":false}],"logs":[],"setupMemory":{},"templates":[{"id":"tpl_mt76wel0bzeq1","name":"Upper Body Back, Chest, Arms","exerciseIds":["chest-press","lat-pulldown","triceps-extension","bicep-curl","treadmill-walk"],"createdAt":1787573150676},{"id":"tpl_mt9yr590e5y0q","name":"Military Calistinics","exerciseIds":["ex_mt9ybibyp8a7b","ex_mt5qcrac8v3dv","ex_mt9ycelbexohg","ex_mt9yd0berbsnl"],"createdAt":1787740866901},{"id":"tpl_mtbelcdaem0hs","name":"Lower Body Legs, Hips, squat","exerciseIds":["leg-press","leg-extension","leg-curl","hip-abduction","ex_mt5qcrac8v3dv"],"createdAt":1787827936222},{"id":"tpl_mtiioofdmxoog","name":"Upper body 2","exerciseIds":["chest-press","lat-pulldown","triceps-extension","treadmill-walk","ex_mtiilhyfj0jw9"],"createdAt":1788258073513},{"id":"tpl_mtlczqatewgmg","name":"Back, Shoulders, planks","exerciseIds":["shoulder-press","back-extension","ex_mt9yd0berbsnl","ex_mtlc3a2v91zrv","ex_mt9ycelbexohg"],"createdAt":1788429909989},{"id":"tpl_bm_a","name":"Balance & Mobility A","exerciseIds":["single-leg-stance","clock-reaches","tandem-stance-reach","cat-cow","hip-circles","shoulder-circles"],"createdAt":1795469312620},{"id":"tpl_bm_b","name":"Balance & Mobility B","exerciseIds":["heel-to-toe-walk","rock-the-boat","sit-to-stand","worlds-greatest-stretch","thoracic-rotations","ankle-circles"],"createdAt":1795469312621},{"id":"tpl_bm_c","name":"Balance & Mobility C","exerciseIds":["single-leg-stance","clock-reaches","step-ups","figure-4-stretch","wall-slides","neck-half-circles"],"createdAt":1795469312622},{"id":"tpl_yoga_breath","name":"Yoga for Breathing","exerciseIds":["yoga-belly-breathing","yoga-arm-raises","yoga-side-bend","yoga-chest-opener","yoga-sphinx","yoga-childs-pose","yoga-pursed-lip"],"createdAt":1796832000000}]}</script><script>
 (function(){
 "use strict";
 
@@ -612,7 +629,7 @@ function defaultExercises() {
     { id: 'recumbent-bike', name: 'Recumbent Bike', category: 'Cardio', trackType: 'duration_min', hasSetup: true, notes: 'Easy warm-up pace, 5–10 minutes.', custom: false },
     { id: 'treadmill-walk', name: 'Treadmill / Track Walk', category: 'Cardio', trackType: 'duration_min', hasSetup: false, notes: 'Warm-up or cool-down pace.', custom: false },
     { id: 'stair-stepper', name: 'Stair Stepper', category: 'Cardio', trackType: 'duration_min', hasSetup: true, notes: "Steady pace you can still talk at. Hold the rails lightly for balance, not to carry your weight. Use the setting box for the level.", custom: false },
-    { id: 'rowing-machine', name: 'Rowing Machine', category: 'Cardio', trackType: 'duration_min', hasSetup: true, notes: "Push with the legs first, lean back slightly, then pull to the lower ribs. Smooth, steady strokes at a talking pace. Use the setting box for the resistance level.", custom: false },
+    { id: 'rowing-machine', name: 'Rowing Machine', category: 'Cardio', trackType: 'min_meters', hasSetup: true, notes: "Push with the legs first, lean back slightly, then pull to the lower ribs. Smooth, steady strokes at a talking pace. Use the setting box for the resistance level.", custom: false },
     { id: 'ex_mt5pouod3fk92', name: 'Wall Push Up', category: 'Upper Body', trackType: 'reps_only', hasSetup: false, notes: '', custom: true },
     { id: 'ex_mt5qcrac8v3dv', name: 'Squats', category: 'Lower Body', trackType: 'weight_reps', hasSetup: false, notes: '', custom: true },
     { id: 'ex_mt9ybibyp8a7b', name: 'Push Ups', category: 'Upper Body', trackType: 'reps_only', hasSetup: false, notes: '', custom: true },
@@ -668,6 +685,10 @@ function ensureStateShape(state) {
   if (!state.walks || typeof state.walks !== 'object') state.walks = {};
   if (!state.stepGoals || typeof state.stepGoals !== 'object') state.stepGoals = {};
   if (!state.stepGoalSet || typeof state.stepGoalSet !== 'object') state.stepGoalSet = {};
+  // Rowing Machine now logs minutes AND meters (was minutes only).
+  (state.exercises || []).forEach(function (ex) {
+    if (ex.id === 'rowing-machine' && ex.trackType === 'duration_min') ex.trackType = 'min_meters';
+  });
   return state;
 }
 
@@ -676,6 +697,7 @@ function trackLabel(trackType) {
     case 'weight_reps': return { primary: 'Weight (lb)', secondary: 'Reps' };
     case 'reps_only': return { primary: 'Reps', secondary: null };
     case 'duration_min': return { primary: 'Minutes', secondary: null };
+    case 'min_meters': return { primary: 'Minutes', secondary: 'Meters' };
     case 'duration_sec': return { primary: 'Seconds', secondary: null };
     default: return { primary: 'Value', secondary: null };
   }
@@ -926,6 +948,12 @@ function fmtSetValue(trackType, set) {
   }
   if (trackType === 'reps_only') return (set.a != null ? set.a + ' reps' : '—');
   if (trackType === 'duration_min') return (set.a != null ? set.a + ' min' : '—');
+  if (trackType === 'min_meters') {
+    var bits = [];
+    if (set.a != null) bits.push(set.a + ' min');
+    if (set.b != null) bits.push(set.b + ' m');
+    return bits.length ? bits.join(' · ') : '—';
+  }
   if (trackType === 'duration_sec') return (set.a != null ? set.a + ' sec' : '—');
   return '—';
 }
@@ -957,6 +985,13 @@ function computeRecords(personId) {
             if (!rec.bestReps || set.b > rec.bestReps.reps) {
               rec.bestReps = { reps: set.b, weight: set.a, date: log.date };
             }
+          }
+        } else if (tt === 'min_meters') {
+          if (set.b != null && (!rec.bestMeters || set.b > rec.bestMeters.meters)) {
+            rec.bestMeters = { meters: set.b, minutes: set.a, date: log.date };
+          }
+          if (set.a != null && (!rec.bestSingle || set.a > rec.bestSingle.value)) {
+            rec.bestSingle = { value: set.a, date: log.date };
           }
         } else {
           if (set.a != null && (!rec.bestSingle || set.a > rec.bestSingle.value)) {
@@ -1101,6 +1136,13 @@ function renderDraftEntryCard(de, idx) {
     card.appendChild(setupField);
   }
 
+  if (de.sets.length) {
+    var sh = document.createElement('div');
+    sh.className = 'sethead';
+    sh.innerHTML = '<div class="setnum"></div><span class="col">' + escapeHtml(labels.primary) + '</span>' + (labels.secondary ? '<span class="col">' + escapeHtml(labels.secondary) + '</span>' : '') + '<div class="rmspace"></div>';
+    card.appendChild(sh);
+  }
+
   de.sets.forEach(function (set, sIdx) {
     var row = document.createElement('div');
     row.className = 'setrow';
@@ -1172,6 +1214,7 @@ function addExerciseToDraft(ex) {
   var addedFor = [];
   STATE.people.forEach(function (p) {
     if (!DRAFTS[p.id]) DRAFTS[p.id] = emptyDraft();
+    if (!DRAFTS[p.id].startedAt) DRAFTS[p.id].startedAt = Date.now();
     var already = DRAFTS[p.id].entries.some(function (e) { return e.exerciseId === ex.id; });
     if (already) return;
     var lastSetup = STATE.setupMemory[setupMemoryKey(p.id, ex.id)] || '';
@@ -1272,7 +1315,10 @@ function openLoadTemplatePicker() {
 function applyTemplate(tpl) {
   var addedAny = false;
   var skipped = 0;
-  STATE.people.forEach(function (p) { if (!DRAFTS[p.id]) DRAFTS[p.id] = emptyDraft(); });
+  STATE.people.forEach(function (p) {
+    if (!DRAFTS[p.id]) DRAFTS[p.id] = emptyDraft();
+    if (!DRAFTS[p.id].startedAt) DRAFTS[p.id].startedAt = Date.now();
+  });
   tpl.exerciseIds.forEach(function (exId) {
     var ex = getExercise(exId);
     if (!ex) { skipped++; return; }
@@ -1427,6 +1473,14 @@ function renderHistoryTab() {
     });
     card.appendChild(saveAsBtn);
 
+    var calBtn = document.createElement('a');
+    calBtn.className = 'btn btn-ghost btn-sm'; calBtn.style.marginTop = '10px'; calBtn.style.marginLeft = '8px';
+    calBtn.style.textDecoration = 'none';
+    calBtn.target = '_blank'; calBtn.rel = 'noopener';
+    calBtn.href = calendarUrl(log);
+    calBtn.textContent = 'Add to Calendar';
+    card.appendChild(calBtn);
+
     list.appendChild(card);
   });
 }
@@ -1481,6 +1535,22 @@ function renderRecordsTab() {
         l2.className = 'rec-line';
         l2.innerHTML = '<span class="lab">Most reps in a set</span><span class="val num">' + rec.bestReps.reps + ' <span class="u">reps' + (rec.bestReps.weight != null ? ' @ ' + rec.bestReps.weight + ' lb' : '') + '</span></span>';
         card.appendChild(l2);
+      }
+    } else if (rec.trackType === 'min_meters') {
+      if (rec.bestMeters) {
+        var lm = document.createElement('div');
+        lm.className = 'rec-line';
+        lm.innerHTML = '<span class="lab">Farthest row</span><span class="val num">' + rec.bestMeters.meters + ' <span class="u">m' + (rec.bestMeters.minutes != null ? ' in ' + rec.bestMeters.minutes + ' min' : '') + '</span></span>';
+        card.appendChild(lm);
+        var subm = document.createElement('div');
+        subm.className = 'rec-sub'; subm.textContent = 'Set on ' + formatDateShort(rec.bestMeters.date);
+        card.appendChild(subm);
+      }
+      if (rec.bestSingle) {
+        var lt2 = document.createElement('div');
+        lt2.className = 'rec-line';
+        lt2.innerHTML = '<span class="lab">Longest session</span><span class="val num">' + rec.bestSingle.value + ' <span class="u">min</span></span>';
+        card.appendChild(lt2);
       }
     } else {
       var unit = rec.trackType === 'reps_only' ? 'reps' : (rec.trackType === 'duration_min' ? 'min' : 'sec');
@@ -1613,6 +1683,7 @@ function finishWorkout() {
     note: (draft.note || '').trim()
   };
   if (draft.templateName) log.templateName = draft.templateName;
+  if (draft.startedAt) log.startedAt = draft.startedAt;
   newState.logs.push(log);
 
   cleanEntries.forEach(function (e) {
@@ -1633,9 +1704,50 @@ function finishWorkout() {
   clearDraftFor(finishedPerson);
   setActiveTab('log');
   showToast('Workout saved.');
+  if (calendarPromptOn()) openCalendarPrompt(log);
   savePromise.then(function (res) {
     if (!ART) { renderAllPanels(); }
   });
+}
+
+/* ================= Google Calendar =================
+   The workouts live only on this phone and the app has no Google sign-in, so
+   this opens Google Calendar with the event already filled in; one tap on
+   Save there adds it. */
+var LS_CAL_PROMPT_KEY = 'wt_cal_prompt_v1';
+function calendarPromptOn() {
+  try { return localStorage.getItem(LS_CAL_PROMPT_KEY) !== 'off'; } catch (e) { return true; }
+}
+function setCalendarPrompt(on) {
+  try { localStorage.setItem(LS_CAL_PROMPT_KEY, on ? 'on' : 'off'); } catch (e) {}
+}
+function gcalStamp(ms) {
+  return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+function calendarUrl(log) {
+  var end = log.createdAt || Date.now();
+  var start = log.startedAt;
+  // use the real start time when it looks sensible, otherwise assume an hour
+  if (!start || start >= end || end - start > 5 * 3600000) start = end - 3600000;
+  if (end - start < 15 * 60000) start = end - 15 * 60000;
+  var title = 'Workout' + (log.templateName ? ': ' + log.templateName : '');
+  var lines = log.entries.map(function (e) {
+    var sets = e.sets.map(function (st) { return fmtSetValue(e.trackType, st); }).join(', ');
+    return e.exerciseName + ': ' + sets + (e.setup ? ' (' + e.setup + ')' : '') + (e.note ? ' \u2014 ' + e.note : '');
+  });
+  if (log.note) lines.push('', 'Notes: ' + log.note);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(title) +
+    '&dates=' + gcalStamp(start) + '/' + gcalStamp(end) +
+    '&details=' + encodeURIComponent(lines.join('\n'));
+}
+function openCalendarPrompt(log) {
+  var dlg = document.getElementById('dlg-calendar');
+  if (!dlg) return;
+  document.getElementById('cal-link').href = calendarUrl(log);
+  document.getElementById('cal-link').onclick = function () { setTimeout(function () { dlg.close(); }, 300); };
+  document.getElementById('cal-ask').checked = calendarPromptOn();
+  dlg.showModal();
 }
 
 /* ================= Settings ================= */
@@ -2011,6 +2123,10 @@ function wireEvents() {
   document.getElementById('import-file').addEventListener('change', function (e) { importBackupFile(e.target.files[0]); e.target.value = ''; });
   document.getElementById('draft-note').addEventListener('input', function (e) { currentDraft().note = e.target.value; saveDrafts(); });
   document.getElementById('btn-clear-draft').addEventListener('click', clearActiveDraft);
+  document.getElementById('cal-ask').addEventListener('change', function (e) {
+    setCalendarPrompt(e.target.checked);
+    showToast(e.target.checked ? 'Will ask after every workout.' : 'Won’t ask anymore. Use “Add to Calendar” in History anytime.');
+  });
   document.getElementById('btn-load-template').addEventListener('click', openLoadTemplatePicker);
   document.getElementById('btn-save-template').addEventListener('click', function () {
     openSaveTemplateDialog(currentDraft().entries.map(function (e) { return e.exerciseId; }));
@@ -2077,6 +2193,11 @@ async function main() {
   ACTIVE_TAB = (savedTab && ['log', 'walks', 'history', 'records', 'library'].indexOf(savedTab) !== -1) ? savedTab : 'log';
 
   DRAFTS = loadAllDrafts();
+  Object.keys(DRAFTS).forEach(function (pid) {
+    ((DRAFTS[pid] && DRAFTS[pid].entries) || []).forEach(function (de) {
+      if (de.exerciseId === 'rowing-machine' && de.trackType === 'duration_min') de.trackType = 'min_meters';
+    });
+  });
   STATE.people.forEach(function (p) { if (!DRAFTS[p.id]) DRAFTS[p.id] = emptyDraft(); });
 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
@@ -2087,6 +2208,29 @@ async function main() {
 }
 
 main();
+
+/* Self-update: home-screen apps on iPhone can keep showing an old saved copy of this page
+   for a while after an update. On open (and when brought back to the front), quietly fetch
+   the live page; if its version label differs, reload once with a fresh address. Saved
+   workouts and in-progress workouts live in this phone's storage and are not affected. */
+function checkForUpdate() {
+  try {
+    var cur = (document.getElementById('app-version') || {}).textContent || '';
+    var base = location.href.split('#')[0].split('?')[0];
+    fetch(base + '?check=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.text() : '';
+    }).then(function (html) {
+      var m = html && html.match(/id="app-version">([^<]*)</);
+      if (!m || !cur || m[1] === cur) return;
+      var key = 'wt_reloaded_for';
+      if (sessionStorage.getItem(key) === m[1]) return; // never loop
+      sessionStorage.setItem(key, m[1]);
+      location.replace(base + '?v=' + Date.now());
+    }).catch(function () {});
+  } catch (e) {}
+}
+checkForUpdate();
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkForUpdate(); });
 
 })();
 </script></body></html>
